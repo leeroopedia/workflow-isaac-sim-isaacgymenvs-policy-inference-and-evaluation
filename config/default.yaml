@@ -1,0 +1,37 @@
+# Default configuration for policy inference and evaluation
+#
+# Override any parameter via CLI:
+#   python scripts/run_inference.py --config config/default.yaml --task Cartpole --checkpoint path/to/model.pth
+
+# --- Task Settings ---
+task: Cartpole                # IsaacGymEnvs task name (e.g., Cartpole, Ant, Humanoid, ShadowHand)
+num_envs: 64                  # Number of parallel environments (reduce for visualization)
+
+# --- Device Settings ---
+sim_device: "cuda:0"          # Device for physics simulation
+rl_device: "cuda:0"           # Device for policy inference
+graphics_device_id: 0         # GPU ID for rendering (-1 to disable)
+physics_engine: "physx"       # Physics backend: physx or flex
+
+# --- Inference Settings ---
+checkpoint: ""                # Path to trained .pth checkpoint (required)
+sigma: ""                     # Override exploration noise (empty = use checkpoint value)
+deterministic: true           # Use deterministic actions (no sampling noise)
+n_eval_episodes: 10           # Number of evaluation episodes to run
+max_steps_per_episode: 1000   # Maximum steps per episode before forced reset
+
+# --- Rendering ---
+headless: false               # Set to true for batch evaluation without viewer
+capture_video: false          # Record evaluation videos
+capture_video_freq: 1         # Record every N-th episode
+capture_video_len: 200        # Maximum frames per recorded video
+force_render: true            # Force rendering even when control_freq_inv > 1
+
+# --- Logging ---
+log_level: "INFO"             # Logging verbosity: DEBUG, INFO, WARNING, ERROR
+output_dir: "results"         # Directory for evaluation outputs
+save_metrics: true            # Save per-episode metrics to CSV
+
+# --- Seed ---
+seed: 42                      # Random seed (-1 for random)
+torch_deterministic: false    # Enable deterministic CUDA operations (slower)

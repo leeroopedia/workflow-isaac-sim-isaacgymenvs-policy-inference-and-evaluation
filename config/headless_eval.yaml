@@ -1,0 +1,31 @@
+# Configuration for headless batch evaluation
+# Runs many environments without rendering for fast metric collection
+#
+# Usage:
+#   python scripts/run_inference.py --config config/headless_eval.yaml --task Ant --checkpoint runs/Ant/nn/Ant.pth
+
+task: Ant
+num_envs: 1024
+sim_device: "cuda:0"
+rl_device: "cuda:0"
+graphics_device_id: -1
+physics_engine: "physx"
+
+checkpoint: ""
+sigma: ""
+deterministic: true
+n_eval_episodes: 100
+max_steps_per_episode: 1000
+
+headless: true
+capture_video: false
+capture_video_freq: 1
+capture_video_len: 200
+force_render: false
+
+log_level: "INFO"
+output_dir: "results"
+save_metrics: true
+
+seed: 42
+torch_deterministic: false

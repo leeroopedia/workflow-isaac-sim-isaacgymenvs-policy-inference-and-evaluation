@@ -1,0 +1,18 @@
+# Core dependencies
+# Note: isaacgym must be installed separately from the NVIDIA Isaac Gym Preview Release
+# Download from: https://developer.nvidia.com/isaac-gym
+torch>=1.13.0
+numpy>=1.21.0
+pyyaml>=6.0
+
+# IsaacGymEnvs and rl_games
+# Install IsaacGymEnvs: pip install -e . (from the IsaacGymEnvs repo)
+rl-games==1.6.1
+hydra-core>=1.1
+omegaconf>=2.1
+
+# Logging and visualization
+tensorboardX>=2.5
+
+# Optional: Weights & Biases integration
+# wandb>=0.13.0
